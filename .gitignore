@@ -1,0 +1,16 @@
+# Python / Flask
+parkease_backend/.venv/
+parkease_backend/__pycache__/
+parkease_backend/*.db
+.pytest_cache/
+__pycache__/
+*.pyc
+.env
+
+# Node / Vite
+parkease_admin_web/node_modules/
+parkease_admin_web/dist/
+parkease_admin_web/.env
+parkease_user_web/node_modules/
+parkease_user_web/dist/
+parkease_user_web/.env

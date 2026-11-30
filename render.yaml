@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: parkease-backend
+    runtime: python
+    rootDir: parkease_backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        value: admin123
+      - key: OPERATOR_PASSWORD
+        value: park123
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /tmp/parkease.db
+
+  - type: web
+    name: parkease-admin-web
+    runtime: static
+    rootDir: parkease_admin_web
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  - type: web
+    name: parkease-user-web
+    runtime: static
+    rootDir: parkease_user_web
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
